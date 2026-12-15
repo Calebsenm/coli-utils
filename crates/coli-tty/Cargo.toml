@@ -1,0 +1,15 @@
+[package]
+name = "coli-tty"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "TTY y sesión para las utilidades de consola de ColiOS"
+
+[dependencies]
+libc.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

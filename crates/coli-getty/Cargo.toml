@@ -1,0 +1,21 @@
+[package]
+name = "coli-getty"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Getty de consola de ColiOS: prepara la TTY y ejecuta login"
+
+[[bin]]
+name = "coli-getty"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+coli-tty.workspace = true
+libc.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

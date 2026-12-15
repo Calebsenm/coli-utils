@@ -1,0 +1,19 @@
+[package]
+name = "coli-chkpwd"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "unix_chkpwd de ColiOS: helper setgid de pam_unix en Rust (glibc + NSS)"
+
+[[bin]]
+name = "unix_chkpwd"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true
