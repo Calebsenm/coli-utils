@@ -55,6 +55,6 @@ mod tests {
     fn zeroize_clears_the_buffer() {
         let mut secret = SecretBytes::from_vec(b"coli".to_vec());
         secret.0.as_mut_slice().zeroize();
-        assert_eq!(secret.as_slice(), [0u8; 7]);
+        assert_eq!(secret.as_slice(), [0u8; 4]);
     }
 }
