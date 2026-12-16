@@ -4,7 +4,7 @@ TARGET ?= x86_64-unknown-linux-musl
 # del sistema, igual que el helper de C. Musl estatico rompería NSS.
 GLIBC_TARGET ?= x86_64-unknown-linux-gnu
 
-.PHONY: all build build-musl build-chkpwd fmt fmt-check clippy test check
+.PHONY: all build build-musl build-chkpwd build-pkg fmt fmt-check clippy test check
 
 all: check
 
@@ -16,6 +16,9 @@ build-musl:
 
 build-chkpwd:
 	$(CARGO) build --release --target $(GLIBC_TARGET) -p coli-chkpwd
+
+build-pkg:
+	$(CARGO) build --release --target $(TARGET) -p coli-pkg
 
 fmt:
 	$(CARGO) fmt --all

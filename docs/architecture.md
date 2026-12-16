@@ -95,6 +95,42 @@ salida, no mensajes. Se compila glibc dinámico (`-lcrypt` vía
 `#[link(name = "crypt")]`, `libnss_files` por dlopen en runtime), nunca
 musl estático.
 
+### `coli-pkg` (`coli`)
+
+Gestor de paquetes mínimo: binario a `<prefix>/bin` y registro
+clave=valor en `<prefix>/lib/coli/installed/` (instalar es copiar un
+binario verificado, sin ejecutar nada del paquete).
+
+```text
+cli.rs       argumentos clap (prefix/yes globales) y subcomandos
+config.rs    prefijo y confirmación, con precedencia flag > env > default
+app.rs       dispatch, resolución de la release, confirmación, comandos
+download.rs  HTTPS (rustls) acotada, sha256, extracción de un binario
+github.rs    parseo de spec y de la release, elección musl > gnu
+install.rs   escritura atómica, registro, list/remove validados
+names.rs     validación única de nombres de paquete/binario
+error.rs     errores tipados con contexto
+main.rs      parsea, construye Config y delega en app
+```
+
+Decisiones:
+
+- **Solo GitHub, estilo `go install pkg@versión`:** la única fuente es
+  una release de GitHub ya compilada por su proyecto
+  (`github:owner/repo[@versión]`). No hay catálogo que mantener, ni
+  `update`/`search`, ni compilación en local: cada proyecto mantiene
+  su propia release y `coli` solo la descarga verificada.
+- **Verificación siempre:** se exige el `digest` sha256 que publica la
+  API para el asset elegido (sin digest no se instala) y se verifica
+  antes de instalar.
+- **Topes durante la lectura:** descarga y entrada extraída se leen con
+  `take(MAX+1)` para que un servidor o un tarball no agoten memoria;
+  la extracción busca el binario en dos pasadas sin coleccionar el
+  tarball entero.
+- **Musl estático:** `ureq` va con rustls (sin OpenSSL del sistema) para
+  que `coli` corra en la imagen sin cierre de librerías; lo instala el
+  `01` en `/usr/bin/coli`.
+
 ## Decisiones
 
 ### ¿Por qué getty y login separados?

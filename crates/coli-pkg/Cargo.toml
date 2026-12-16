@@ -1,0 +1,24 @@
+[package]
+name = "coli-pkg"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Gestor de paquetes de ColiOS: instala binarios de releases de GitHub (install/remove/list)"
+
+[[bin]]
+name = "coli"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+thiserror.workspace = true
+ureq.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tar.workspace = true
+flate2.workspace = true
+
+[lints]
+workspace = true
